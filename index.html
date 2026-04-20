@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Digital Tools Workshop — Southern Charm Boutique & Branding Co.</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, sans-serif; background: #1a0a2e; min-height: 100vh; }
+  .page { padding: 2.5rem 1.5rem 4rem; max-width: 780px; margin: 0 auto; }
+  .hero { text-align: center; margin-bottom: 2.5rem; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #e8944a; font-weight: bold; margin-bottom: 0.75rem; }
+  .hero-title { font-family: Georgia, serif; font-size: clamp(26px, 6vw, 44px); color: #fff; line-height: 1.15; margin-bottom: 0.6rem; font-weight: bold; }
+  .hero-title span { color: #e8944a; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.55); max-width: 440px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+  .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.5rem 1.25rem 1.25rem; cursor: pointer; text-align: left; }
+  .card:hover { border-color: #e8944a; background: rgba(232,148,74,0.08); }
+  .card-icon { font-size: 22px; margin-bottom: 0.75rem; }
+  .card-title { font-family: Georgia, serif; font-size: 17px; color: #fff; font-weight: bold; margin-bottom: 0.4rem; }
+  .card-desc { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; margin-bottom: 0.75rem; }
+  .card-price { font-size: 22px; font-weight: bold; color: #e8944a; }
+  .card-cta { display: block; margin-top: 0.85rem; padding: 9px 18px; border-radius: 8px; background: #e8944a; color: #1a0a2e; font-size: 13px; font-weight: bold; border: none; cursor: pointer; width: 100%; text-align: center; }
+  .card-cta:hover { background: #f4a96a; }
+  .bundle-banner { background: rgba(232,148,74,0.1); border: 1px solid rgba(232,148,74,0.35); border-radius: 14px; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .bundle-info h3 { font-family: Georgia, serif; color: #fff; font-size: 18px; margin-bottom: 4px; font-weight: bold; }
+  .bundle-info p { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .bundle-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .bundle-amount { font-size: 32px; font-weight: bold; color: #e8944a; }
+  .bundle-cta { padding: 10px 24px; border-radius: 8px; background: #e8944a; color: #1a0a2e; font-size: 14px; font-weight: bold; border: none; cursor: pointer; }
+  .bundle-cta:hover { background: #f4a96a; }
+  .anchor { display: block; }
+  .detail-section { display: none; }
+  .detail-section.visible { display: block; }
+  .detail-card { background: #fff; border-radius: 16px; overflow: hidden; }
+  .detail-header { padding: 1.75rem 1.75rem 1.25rem; border-bottom: 1px solid #f0ece8; }
+  .detail-tag { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #e8944a; font-weight: bold; margin-bottom: 0.5rem; }
+  .detail-title { font-family: Georgia, serif; font-size: 22px; color: #1a0a2e; font-weight: bold; margin-bottom: 0.5rem; }
+  .detail-desc { font-size: 14px; color: #666; line-height: 1.65; }
+  .detail-body { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .detail-body { grid-template-columns: 1fr; } }
+  .what-you-learn { padding: 1.5rem 1.75rem; border-right: 1px solid #f0ece8; }
+  .what-you-learn h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin-bottom: 1rem; font-weight: bold; }
+  .learn-item { display: flex; gap: 10px; margin-bottom: 0.75rem; align-items: flex-start; }
+  .learn-dot { width: 7px; height: 7px; border-radius: 50%; background: #e8944a; margin-top: 5px; flex-shrink: 0; }
+  .learn-item p { font-size: 13.5px; color: #333; line-height: 1.45; }
+  .payment-panel { padding: 1.5rem 1.75rem; background: #fafaf9; }
+  .payment-panel h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin-bottom: 1rem; font-weight: bold; }
+  .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 1.25rem; }
+  .price-big { font-size: 30px; font-weight: bold; color: #1a0a2e; }
+  .price-label { font-size: 13px; color: #999; }
+  .paypal-box { background: #003087; border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .pp-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .pp-link { display: block; font-size: 14px; color: #fff; font-weight: bold; text-decoration: none; word-break: break-all; }
+  .pp-link:hover { text-decoration: underline; }
+  .steps { margin-top: 4px; }
+  .step { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(232,148,74,0.15); color: #e8944a; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step p { font-size: 13px; color: #555; line-height: 1.45; }
+  .step strong { color: #1a0a2e; }
+  .agree-section { padding: 1.25rem 1.75rem; border-top: 1px solid #f0ece8; background: #fff; }
+  .agree-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 1rem; }
+  .agree-row input[type=checkbox] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+  .agree-row label { font-size: 13px; color: #555; line-height: 1.5; cursor: pointer; }
+  .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .enroll-btn { flex: 1; min-width: 140px; padding: 13px; border-radius: 10px; background: #e8944a; color: #fff; font-size: 14px; font-weight: bold; border: none; cursor: pointer; font-family: Arial, sans-serif; text-align: center; text-decoration: none; display: inline-block; line-height: 1.2; }
+  .enroll-btn:hover { background: #d4793a; }
+  .form-btn { flex: 1; min-width: 140px; padding: 13px; border-radius: 10px; background: transparent; color: #e8944a; font-size: 14px; font-weight: bold; border: 2px solid #e8944a; cursor: pointer; font-family: Arial, sans-serif; text-align: center; text-decoration: none; display: inline-block; line-height: 1.2; }
+  .form-btn:hover { background: rgba(232,148,74,0.08); }
+  .btn-off { pointer-events: none !important; background: #ccc !important; border-color: #ccc !important; color: #999 !important; }
+  .hosted-by { text-align: center; margin-top: 3rem; }
+  .hosted-by p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .hosted-by strong { color: rgba(255,255,255,0.65); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <p class="hero-eyebrow">Workshop Series</p>
+    <h1 class="hero-title">Simple Digital Tools<br>for <span>Small Business Owners</span></h1>
+    <p class="hero-sub">Learn Canva, ChatGPT, CapCut &amp; AI tools step-by-step.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="showDetail('canva')">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Canva for Beginners</div>
+      <div class="card-desc">Learn to create professional social media graphics.</div>
+      <div class="card-price">$25</div>
+      <button class="card-cta">Enroll &amp; Pay &rarr;</button>
+    </div>
+    <div class="card" onclick="showDetail('chatgpt')">
+      <div class="card-icon">💬</div>
+      <div class="card-title">ChatGPT for Content</div>
+      <div class="card-desc">Write captions, ideas, and posts faster.</div>
+      <div class="card-price">$25</div>
+      <button class="card-cta">Enroll &amp; Pay &rarr;</button>
+    </div>
+    <div class="card" onclick="showDetail('capcut')">
+      <div class="card-icon">&#9986;&#65039;</div>
+      <div class="card-title">CapCut for Reels</div>
+      <div class="card-desc">Edit short videos for social media.</div>
+      <div class="card-price">$25</div>
+      <button class="card-cta">Enroll &amp; Pay &rarr;</button>
+    </div>
+    <div class="card" onclick="showDetail('aitools')">
+      <div class="card-icon">&#9881;&#65039;</div>
+      <div class="card-title">AI Tools for Productivity</div>
+      <div class="card-desc">Discover tools that save time and simplify tasks.</div>
+      <div class="card-price">$25</div>
+      <button class="card-cta">Enroll &amp; Pay &rarr;</button>
+    </div>
+  </div>
+
+  <div class="bundle-banner">
+    <div class="bundle-info">
+      <h3>Complete Workshop Series</h3>
+      <p>All 4 workshops &middot; Save $10 when you enroll in the full series</p>
+    </div>
+    <div class="bundle-right">
+      <span class="bundle-amount">$90</span>
+      <button class="bundle-cta" onclick="showDetail('bundle')">Enroll All 4 &rarr;</button>
+    </div>
+  </div>
+
+  <span class="anchor" id="detail-anchor"></span>
+
+  <div class="detail-section" id="detail-section">
+    <div class="detail-card">
+      <div class="detail-header">
+        <div class="detail-tag" id="d-tag"></div>
+        <div class="detail-title" id="d-title"></div>
+        <div class="detail-desc" id="d-desc"></div>
+      </div>
+      <div class="detail-body">
+        <div class="what-you-learn">
+          <h4>What you'll learn</h4>
+          <div id="d-learn"></div>
+        </div>
+        <div class="payment-panel">
+          <h4>Payment details</h4>
+          <div class="price-row">
+            <span class="price-big" id="d-price"></span>
+            <span class="price-label">one-time</span>
+          </div>
+          <div class="paypal-box">
+            <div class="pp-label">Send payment via PayPal</div>
+            <a class="pp-link" id="d-paypal-link" href="#" target="_blank"></a>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><p>Click the PayPal link above and send <strong id="d-amt"></strong>.</p></div>
+            <div class="step"><div class="step-num">2</div><p>In the note, write: <strong id="d-note"></strong></p></div>
+            <div class="step"><div class="step-num">3</div><p>Screenshot your payment confirmation.</p></div>
+            <div class="step"><div class="step-num">4</div><p>Fill out the registration form below to confirm your spot.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="agree-section">
+        <div class="agree-row">
+          <input type="checkbox" id="agree-check" onchange="toggleButtons()">
+          <label for="agree-check">I agree to send payment via PayPal and understand my spot is confirmed once payment is received and verified by Chantel Seger.</label>
+        </div>
+        <div class="btn-group">
+          <a class="enroll-btn btn-off" id="pay-btn" href="#" target="_blank">Pay via PayPal &rarr;</a>
+          <a class="form-btn btn-off" id="form-btn" href="https://docs.google.com/forms/d/1Ai05vk1EskDwoPX66ZnI9vZfCIBzQX7khBaBWw6vnUw/viewform" target="_blank">Fill Registration Form &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hosted-by">
+    <p>Hosted by <strong>Chantel Seger</strong> &middot; Certified Educator</p>
+    <p style="margin-top:4px;">Southern Charm Boutique &amp; Branding Co.</p>
+  </div>
+
+</div>
+<script>
+var PAYPAL_BASE = "https://paypal.me/ChalkSouthernCharm/";
+var workshops = {
+  canva:   { tag:"Workshop 1 of 4", title:"Canva for Beginners", desc:"Master the basics of Canva and start creating scroll-stopping social media graphics — no design experience needed.", price:"$25", amt:"25", note:'your name + "Canva Workshop"', learn:["Navigate Canva's dashboard and templates","Create branded graphics for Instagram, Facebook & more","Use fonts, colors & layouts that look professional","Export and resize designs for different platforms"] },
+  chatgpt: { tag:"Workshop 2 of 4", title:"ChatGPT for Content", desc:"Learn how to use ChatGPT to write faster captions, content ideas, and posts that engage your audience — even if you're not a writer.", price:"$25", amt:"25", note:'your name + "ChatGPT Workshop"', learn:["Write captions for any product or service in seconds","Generate a week's worth of post ideas in minutes","Use prompts to match your brand voice","Repurpose content across multiple platforms"] },
+  capcut:  { tag:"Workshop 3 of 4", title:"CapCut for Reels", desc:"Edit short-form videos like a pro using CapCut. Perfect for Instagram Reels, TikTok, and Facebook videos — no editing background needed.", price:"$25", amt:"25", note:'your name + "CapCut Workshop"', learn:["Trim, cut, and arrange clips with ease","Add captions, music, and text overlays","Use trending templates and effects","Export and share directly to social media"] },
+  aitools: { tag:"Workshop 4 of 4", title:"AI Tools for Productivity", desc:"Discover the best free and low-cost AI tools to automate repetitive tasks, save time, and run your business more efficiently.", price:"$25", amt:"25", note:'your name + "AI Productivity Workshop"', learn:["Overview of the top AI tools for small businesses","Automate scheduling, emails, and follow-ups","Use AI for customer service and FAQs","Build a simple productivity workflow"] },
+  bundle:  { tag:"Complete Series Bundle", title:"All 4 Workshops — $90 Bundle", desc:"Enroll in all four workshops and save $10. Full access to Canva, ChatGPT, CapCut & AI Productivity workshops.", price:"$90", amt:"90", note:'your name + "Full Bundle"', learn:["All 4 workshops included at a discounted rate","Canva, ChatGPT, CapCut & AI productivity tools","Step-by-step guidance from a certified educator","Save $10 vs. purchasing workshops individually"] }
+};
+function showDetail(key) {
+  var w = workshops[key];
+  document.getElementById('d-tag').textContent = w.tag;
+  document.getElementById('d-title').textContent = w.title;
+  document.getElementById('d-desc').textContent = w.desc;
+  document.getElementById('d-price').textContent = w.price;
+  document.getElementById('d-amt').textContent = w.price;
+  document.getElementById('d-note').textContent = w.note;
+  var url = PAYPAL_BASE + w.amt;
+  document.getElementById('d-paypal-link').href = url;
+  document.getElementById('d-paypal-link').textContent = "paypal.me/ChalkSouthernCharm/" + w.amt;
+  document.getElementById('pay-btn').href = url;
+  var learn = document.getElementById('d-learn');
+  learn.innerHTML = w.learn.map(function(l){ return '<div class="learn-item"><div class="learn-dot"></div><p>'+l+'</p></div>'; }).join('');
+  document.getElementById('agree-check').checked = false;
+  toggleButtons();
+  var s = document.getElementById('detail-section');
+  s.classList.remove('visible');
+  void s.offsetWidth;
+  s.classList.add('visible');
+  setTimeout(function(){ document.getElementById('detail-anchor').scrollIntoView({behavior:'smooth'}); }, 60);
+}
+function toggleButtons() {
+  var on = document.getElementById('agree-check').checked;
+  var p = document.getElementById('pay-btn');
+  var f = document.getElementById('form-btn');
+  if(on){ p.classList.remove('btn-off'); f.classList.remove('btn-off'); }
+  else { p.classList.add('btn-off'); f.classList.add('btn-off'); }
+}
+</script>
+</body>
+</html>
